@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sylventuras Día 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful but professional travel guide for families
+   IDEA a small Bordeaux agency's carnet de route, one chapter per stop
+   PICTURE the concrete submarine base with eleven pens over the water, dinosaurs glowing inside
+   COLOUR ocean blue #0b5fa5, sand #f6dfb0, scarf red #e63946, ink #0d2540
+   TYPE Fredoka display + Nunito text
+   LAYOUT hero band, sticky chapter nav, programme, route, then one band per place */
+:root{color-scheme:light;--bg:#fff;--ink:#0d2540;--blue:#0b5fa5;--sky:#e3f0fa;--sand:#f6dfb0;--sandl:#fdf4e1;--red:#e63946;--muted:#3d5674;--line:#d7e3ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,4vw,40px);color:var(--blue);margin-bottom:10px}
+h3{font-size:21px}
+p{margin:0 0 10px}
+a{color:var(--blue);font-weight:800}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(32px,5vw,60px)}
+.lead{font-size:18px;color:var(--muted);max-width:62ch;margin-bottom:22px}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;min-height:clamp(420px,52vw,560px)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hin{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end;min-height:inherit;padding-top:30px}
+.htext{align-self:start;padding-top:10px}
+.brand{display:inline-flex;background:#fff;color:var(--blue);font:700 22px Fredoka,sans-serif;padding:6px 16px;border-radius:999px}
+.brand b{color:var(--red)}
+.day{font:600 19px Fredoka,sans-serif;margin:18px 0 8px}
+.hero h1{font-size:clamp(38px,6vw,68px);text-wrap:balance;text-shadow:0 2px 0 #0b5fa555}
+.sub{font-size:19px;font-weight:700;margin-top:10px;max-width:30ch}
+.bubble{display:inline-block;margin-top:22px;background:#fff;color:var(--ink);border-radius:18px;padding:12px 16px;max-width:360px;font-size:15px;line-height:1.4;position:relative}
+.bubble strong{display:block;font-family:Fredoka,sans-serif;color:var(--red);font-size:16px}
+.bubble::after{content:"";position:absolute;right:-14px;top:24px;border:9px solid transparent;border-left:16px solid #fff}
+.mascot{justify-self:center;width:min(100%,360px);aspect-ratio:640/856;border-radius:50% 50% 24px 24px;overflow:hidden;background:#fff;border:6px solid #fff;margin-bottom:-6px}
+.mascot img{width:100%;height:100%;object-fit:cover;display:block}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--ink)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+nav a{flex:none;color:#fff;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:7px 14px;border-radius:999px;background:#ffffff14}
+nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
+/* programme */
+.prog{list-style:none;margin:0;padding:0}
+.prog li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.prog time{font:700 24px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
+.prog p{margin:4px 0 6px;color:var(--muted)}
+.more{font-size:15px;text-decoration:none}
+.more::after{content:" →"}
+.tag{display:inline-block;font-size:13.5px;font-weight:800;background:var(--sand);color:#6b4a10;border-radius:6px;padding:1px 8px;margin-right:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+/* route */
+.routeband{background:var(--blue);color:#fff}
+.routeband h2{color:#fff}
+.routeband .lead{color:#d6e8f7}
+.fig{position:relative;height:300px;background:#ffffff12;border-radius:18px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legs{list-style:none;padding:0;margin:0}
+.legs li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff30}
+.legs span:last-child{white-space:nowrap;font-weight:800}
+.qrrow{display:flex;gap:16px;align-items:center;margin-top:18px;flex-wrap:wrap}
+#qr{background:#fff;padding:7px;border-radius:10px;width:128px;height:128px}
+#qr img,#qr canvas{width:100%!important;height:100%!important}
+.routeband a{color:#fff}
+/* stops */
+.planbox{background:#fff;border-radius:18px;overflow:hidden;border:3px solid var(--sand);margin-bottom:22px}
+.planbox svg{display:block;width:100%;height:auto}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.stop{background:var(--sky);border-radius:18px;padding:18px 20px}
+.stop .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font:700 17px Fredoka,sans-serif;margin-bottom:8px}
+.stop h3{margin-bottom:6px}
+.fact{background:#fff;border-left:5px solid var(--red);border-radius:0 10px 10px 0;padding:8px 12px;margin-top:10px;font-size:15.5px}
+.fact b{font-family:Fredoka,sans-serif;color:var(--red)}
+.tip{display:flex;gap:12px;align-items:center;background:var(--sandl);border-radius:16px;padding:14px 16px;margin-top:20px}
+.tip img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;border:3px solid #fff}
+.tip strong{font-family:Fredoka,sans-serif;color:var(--red)}
+.sandband{background:var(--sandl)}
+.card{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 1px 0 var(--line)}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.vocab{width:100%;border-collapse:collapse;font-size:15.5px}
+.vocab td{padding:7px 6px;border-top:1px solid var(--line)}
+.vocab td:first-child{font-weight:800;color:var(--blue)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:6px 0 22px}
+.num{background:var(--sand);border-radius:16px;padding:14px 16px}
+.num b{display:block;font:700 clamp(28px,4vw,38px) Fredoka,sans-serif;color:#7a4f0c;white-space:nowrap}
+.duneband{background:linear-gradient(#fff,#fdf4e1)}
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+details{background:#fff4d6;border:2px dashed #e8b74a;border-radius:16px;padding:14px 16px}
+summary{cursor:pointer;font-weight:800}
+details p{margin:8px 0 0;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:var(--sky);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--red);flex:none}
+.info{width:100%;border-collapse:collapse}
+.info td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+.info td:first-child{font-weight:800;color:var(--blue);width:30%}
+.pack{display:flex;flex-wrap:wrap;gap:8px}
+.pack span{background:var(--sand);border-radius:999px;padding:5px 13px;font-weight:700;font-size:15px}
+.rain{background:#e9eef4;border-radius:18px;padding:18px 20px;margin-bottom:18px}
+footer{background:var(--ink);color:#fff;padding:20px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer b{font:700 22px Fredoka,sans-serif}
+footer b i{color:var(--red);font-style:normal}
+.note{font-size:13.5px;color:var(--muted)}
+@media(max-width:820px){.hin,.cols{grid-template-columns:minmax(0,1fr)}.mascot{width:220px}.bubble::after{display:none}.prog li{grid-template-columns:70px minmax(0,1fr)}.prog time{font-size:20px}}
+@media print{nav{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.band{break-inside:avoid-page}details{break-inside:avoid}details:not([open]) p{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+.banner{background:#0d2540}
+.banner img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;object-position:center 35%}
+.titleband{background:var(--blue);color:#fff;padding:26px 0}
+.tb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.tb h1{font-size:clamp(34px,5vw,58px);text-wrap:balance}
+.tb .day{color:#fff;margin:14px 0 6px}
+.tb .sub{color:#e3f0fa}
+.tb .bubble{margin:0;max-width:none}
+.tb .bubble::after{display:none}
+@media(max-width:820px){.tb{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="banner"><img src="banniere-dia4.jpg" alt="Sylvain con una linterna frente a un dinosaurio en los Bassins des Lumières" width="1600" height="807"></header>
+<section class="titleband"><div class="wrap tb">
+ <div><a href="index.html" class="brand" style="text-decoration:none">Sylv<b>e</b>nturas</a><p class="day">Día 4 · Lunes 7 de diciembre</p><h1>Dinosaurios en una base de submarinos</h1><p class="sub">Una última aventura en Burdeos antes de volver a Tudela: un espectáculo de luz gigante dentro de un búnker de la Segunda Guerra Mundial.</p></div>
+ <div class="bubble"><strong>¡Último día, exploradores!</strong>Hoy viajamos 66 millones de años atrás… dentro de un edificio que cuenta una historia muy cercana a España.</div>
+</div></section>
+
+<nav aria-label="Secciones"><div class="wrap">
+ <a href="#programa">Programa · Día 4</a><a href="#base">La base de submarinos</a><a href="#dinos">Dinosaurios</a><a href="#cite">Cité du Vin</a><a href="#vuelta">Vuelta a Tudela</a><a href="#retos">Gran quiz final</a><a href="#practico">Práctico</a>
+</div></nav>
+
+<section class="band" id="programa"><div class="wrap cols">
+ <div>
+  <h2>Programa del día</h2>
+  <p class="lead">Una mañana en el barrio de Bacalan, al norte de Burdeos, y salida hacia Tudela a mediodía.</p>
+  <ol class="prog">
+   <li><time>09:15</time><div><h3>Salida del hotel con el equipaje</h3><p>Dejad la habitación y cargad los coches: no hay consigna en los Bassins des Lumières. Unos 20 minutos en coche hasta Bacalan.</p><a class="more" href="#practico">Más info</a></div></li>
+   <li><time>10:00</time><div><h3>Bassins des Lumières: «Dinosaurios»</h3><p>La experiencia inmersiva en la antigua base de submarinos. Imágenes gigantes en las paredes, el suelo y el agua.</p><span class="tag">≈ 1 h · entradas con hora</span><a class="more" href="#dinos">Más info</a></div></li>
+   <li><time>11:15</time><div><h3>Paseo por la base y los Bassins à flot</h3><p>Por fuera, los alvéolos de hormigón sobre el agua: así se entiende el tamaño del edificio.</p><a class="more" href="#base">Más info</a></div></li>
+   <li><time>11:45</time><div><h3>Parada rápida en la Cité du Vin</h3><p>Su arquitectura y la exposición de fotos gratuita de la planta baja.</p><span class="tag">Gratis</span><a class="more" href="#cite">Más info</a></div></li>
+   <li><time>12:30</time><div><h3>Rumbo a Tudela</h3><p>Unas 4 horas de carretera, con una parada para comer por el camino.</p><a class="more" href="#vuelta">Más info</a></div></li>
+  </ol>
+ </div>
+ <div class="card" style="background:var(--sandl)">
+  <h3 style="color:var(--blue);margin-bottom:8px">Un lugar, dos historias</h3>
+  <p><b>La historia de la guerra:</b> entre 1941 y 1943, miles de obreros, muchos de ellos republicanos españoles prisioneros, levantaron aquí una de las cinco bases de submarinos del Atlántico.</p>
+  <p style="margin:0"><b>La historia de hoy:</b> el búnker se ha convertido en uno de los mayores centros de arte digital del mundo.</p>
+  <div class="tip"><img src="mascota.jpg" alt=""><p style="margin:0"><strong>Consejo de Sylvain:</strong> dentro está oscuro y hay agua en los antiguos dársenas. Vigilad dónde pisáis… ¡y mirad también el reflejo de las imágenes en el agua!</p></div>
+ </div>
+</div></section>
+
+<section class="band routeband" id="base"><div class="wrap cols">
+ <div>
+  <h2>La base de submarinos</h2>
+  <p class="lead" style="color:#d6e8f7">Un gigante de hormigón de 43 000 m², construido para resistir las bombas.</p>
+  <p><b>Primero, los italianos.</b> A partir de septiembre de 1940, la Marina italiana instaló en el puerto de Bacalan su base de submarinos, llamada «Betasom»: «Beta» por la B de Burdeos y «Som» por «sommergibili», submarinos en italiano. Desde aquí, sus submarinos participaban en la batalla del Atlántico; se colocaban redes de camuflaje en los muelles para esconderlos de los aviones aliados.</p>
+  <p><b>Luego, el búnker alemán.</b> La marina de guerra alemana decidió construir un enorme refugio de hormigón, una de sus cinco bases de submarinos en la costa atlántica francesa. Las obras empezaron en septiembre de 1941: primero clavaron unos 2 000 pilotes de hormigón armado en el suelo pantanoso para estabilizarlo. La base se inauguró el 13 de mayo de 1943, en parte sin terminar.</p>
+  <p><b>Once alvéolos.</b> El edificio tiene once alvéolos para los submarinos, capaces de acoger quince grandes submarinos, y detrás, once talleres separados por una vía de tren. Hasta agosto de 1944, más de 45 submarinos hicieron escala aquí.</p>
+ </div>
+ <div>
+  <div class="card" style="background:#fff;color:var(--ink)">
+   <h3 style="color:var(--red);margin-bottom:6px">Una historia que también es española</h3>
+   <p>Unos 6 500 trabajadores construyeron la base, día y noche, durante 22 meses. <b>Más de un tercio eran prisioneros republicanos españoles</b>, exiliados tras la Guerra Civil, que trabajaron junto a obreros franceses, italianos, belgas y holandeses, muchos de ellos forzados.</p>
+   <p style="margin:0">Al visitar los Bassins des Lumières, caminaréis entre paredes levantadas en parte por manos españolas.</p>
+  </div>
+  <p style="margin-top:14px">Para saber más: <a href="https://www.bassins-lumieres.com/en/discover/place-of-history" target="_blank" rel="noopener" style="color:#fff">la historia de la base (Bassins des Lumières)</a> · <a href="https://www.bordeaux.fr/la-base-sous-marine-entre-histoire-et-projets" target="_blank" rel="noopener" style="color:#fff">la Base sous-marine (Ayuntamiento de Burdeos)</a></p>
+  <div class="fact" style="color:var(--ink);margin-top:14px"><b>El final de la guerra:</b> el 25 de agosto de 1944, justo antes de la liberación de Burdeos, los alemanes dinamitaron las puertas, las máquinas y el material, y sabotearon los submarinos que quedaban. Tres días después, el 28 de agosto, la ciudad era libre: es el día en que, cada año, suena la Grosse Cloche.</div>
+ </div>
+</div></section>
+
+<section class="band" id="dinos"><div class="wrap cols">
+ <div>
+  <h2>«Planète Préhistorique: Dinosaures»</h2>
+  <p class="lead">La exposición inmersiva de los Bassins des Lumières, del 3 de octubre de 2026 al 3 de enero de 2027.</p>
+  <p>Aquí no hay vitrinas ni carteles que leer de pie: las imágenes cubren los muros, el suelo y el agua de los antiguos dársenas, y se camina en medio de las criaturas. Un viaje de 66 millones de años atrás, con tiranosaurios, velocirraptores, pterosaurios, mosasaurios en el agua y dreadnoughtus gigantes.</p>
+  <p>La experiencia se inspira en la serie documental «Planeta prehistórico» y su banda sonora es de Hans Zimmer, el compositor de «El rey león», «Interstellar» o «Piratas del Caribe», con Anže Rozman y Kara Talve.</p>
+  <div class="fact"><b>¿Sabías que…?</b> Los alvéolos 1 a 4 son los más grandes de la base: solo se podían usar llenos de agua y cada uno acogía dos submarinos. ¡Hoy son las «piscinas» donde se reflejan los dinosaurios!</div>
+ </div>
+ <div class="card" style="background:var(--sky)">
+  <h3 style="color:var(--blue);margin-bottom:6px">Para disfrutarlo</h3>
+  <ul>
+   <li>Reservad las entradas por internet, con hora, en <a href="https://www.bassins-lumieres.com" target="_blank" rel="noopener">bassins-lumieres.com</a>: así no hay cola.</li>
+   <li>Caminad por todo el recorrido: las imágenes cambian según el lugar.</li>
+   <li>Buscad un sitio junto al agua para ver los reflejos.</li>
+   <li>Prohibido entrar comida o bebida (salvo agua). Hay un quiosco y un food truck a la salida.</li>
+  </ul>
+  <div class="tip"><img src="mascota.jpg" alt=""><p style="margin:0"><strong>Consejo de Sylvain:</strong> haced una foto con un dinosaurio «detrás» de vosotros. ¡La última foto épica del viaje!</p></div>
+ </div>
+</div></section>
+
+<section class="band sandband" id="cite"><div class="wrap cols">
+ <div>
+  <h2>La Cité du Vin</h2>
+  <p class="lead">A pocos minutos, el gran edificio dorado y curvo a orillas del Garona, inaugurado en 2016 y diseñado por la agencia XTU.</p>
+  <p>Es un centro cultural dedicado al vino como patrimonio de la humanidad. Se dice que su forma curva y su piel dorada evocan el vino girando en la copa y los meandros del río. Este año celebra su décimo aniversario.</p>
+  <p>Hasta el 31 de diciembre, la planta baja y el primer piso acogen gratis la exposición de fotos «La vuelta al mundo en 50 regiones vinícolas». Una parada rápida, para ver el edificio por dentro sin hacer la visita de pago.</p>
+  <p>Web oficial: <a href="https://www.laciteduvin.com" target="_blank" rel="noopener">laciteduvin.com</a></p>
+ </div>
+ <div class="card">
+  <h3 style="color:var(--blue);margin-bottom:6px">El barrio de los Bassins à flot</h3>
+  <p style="margin:0">Estas dársenas del siglo XIX eran el puerto industrial de Burdeos: el agua se mantiene siempre al mismo nivel gracias a unas esclusas, sin depender de la marea del Garona. Hoy el barrio se ha transformado con viviendas, museos y restaurantes.</p>
+ </div>
+</div></section>
+
+<section class="band" id="vuelta"><div class="wrap cols">
+ <div>
+  <h2>Vuelta a Tudela</h2>
+  <p class="lead">Unos 380 km, alrededor de 4 horas sin paradas, casi todo por autopista.</p>
+  <ul class="legs" style="color:var(--ink)">
+   <li><span>Burdeos → Bayona (A63)</span><span>≈ 2 h</span></li>
+   <li><span>Bayona → frontera → Pamplona</span><span>≈ 1 h 15</span></li>
+   <li><span>Pamplona → Tudela (AP-15)</span><span>≈ 1 h</span></li>
+  </ul>
+  <div class="qrrow">
+   <div id="qr" aria-label="Código QR del itinerario"></div>
+   <p style="margin:0;max-width:18em">Escanea el código o pulsa el enlace para abrir la ruta en Google Maps.<br><a id="maplink" href="#">Abrir la ruta</a></p>
+  </div>
+ </div>
+ <div class="card" style="background:var(--sandl)">
+  <h3 style="color:var(--blue);margin-bottom:6px">Comer por el camino</h3>
+  <ul>
+   <li><b>Opción rápida:</b> algo en el food truck de los Bassins des Lumières antes de salir.</li>
+   <li><b>Opción a la española:</b> parada hacia las 14:30 en el País Vasco francés, a unas 2 horas de Burdeos.</li>
+  </ul>
+  <div class="tip"><img src="mascota.jpg" alt=""><p style="margin:0"><strong>Consejo de Sylvain:</strong> no os olvidéis de la caja de canelés… ¡ni de contar a la familia la historia de los republicanos españoles de la base!</p></div>
+ </div>
+</div></section>
+
+<section class="band sandband" id="retos"><div class="wrap">
+ <h2>Gran quiz final del viaje</h2>
+ <p class="lead">Para el coche de vuelta: ¿quién recuerda más cosas de estos cuatro días?</p>
+ <div class="quiz">
+  <details><summary>¿Cuánto mide, más o menos, la Duna del Pilat?</summary><p>Unos 100 m de alto y 2,9 km de largo.</p></details>
+  <details><summary>¿Qué famoso ingeniero colaboró en la pasarela Sainte-Cécile de Arcachon?</summary><p>Gustave Eiffel.</p></details>
+  <details><summary>¿Qué rey inglés dio libertades a Saint-Émilion en 1199?</summary><p>Juan sin Tierra, que creó la Jurade.</p></details>
+  <details><summary>¿Adónde llegan las cartas de los niños franceses a Papá Noel?</summary><p>A Libourne, desde 1962.</p></details>
+  <details><summary>¿Quién se casó en la catedral de Burdeos en 1137?</summary><p>Leonor de Aquitania y el futuro Luis VII de Francia.</p></details>
+  <details><summary>¿Por qué el canelé lleva yemas de huevo?</summary><p>Porque las claras servían para clarificar el vino.</p></details>
+  <details><summary>¿Qué significa «Betasom»?</summary><p>B de Burdeos y «sommergibili», submarinos en italiano.</p></details>
+  <details><summary>¿Quiénes fueron más de un tercio de los obreros de la base?</summary><p>Prisioneros republicanos españoles.</p></details>
+ </div>
+</div></section>
+
+<section class="band" id="practico"><div class="wrap cols">
+ <div>
+  <h2>Información práctica</h2>
+  <table class="info">
+   <tr><td>Hotel</td><td>Salida de la habitación a mediodía como muy tarde. Dejad la habitación antes de ir a los Bassins: no hay consigna allí.</td></tr>
+   <tr><td>Base sous-marine</td><td><a href="https://www.bordeaux.fr/la-base-sous-marine-entre-histoire-et-projets" target="_blank" rel="noopener">Historia y proyectos (bordeaux.fr)</a></td></tr>
+   <tr><td>Bassins des Lumières</td><td>Impasse Brown de Colstoun, 33300 Burdeos · <a href="https://www.bassins-lumieres.com" target="_blank" rel="noopener">bassins-lumieres.com</a> · abierto todos los días · entrada general 16 €, reducida 12,50 € · reserva online con hora</td></tr>
+   <tr><td>Aparcamiento</td><td>Dos aparcamientos cerca; el municipal es gratuito pero suele estar lleno: llegad temprano.</td></tr>
+   <tr><td>Cité du Vin</td><td><a href="https://www.laciteduvin.com" target="_blank" rel="noopener">laciteduvin.com</a> · 134 quai de Bacalan · exposición de fotos gratuita en planta baja y primer piso</td></tr>
+  </table>
+ </div>
+ <div>
+  <div class="rain">
+   <h3 style="margin-bottom:6px">Si llueve</h3>
+   <p style="margin:0">¡Ningún problema! Todo el programa es bajo techo. Solo el paseo por los Bassins à flot se acorta.</p>
+  </div>
+  <div class="card" style="background:var(--ink);color:#fff;text-align:center">
+   <h3 style="color:#fff;margin-bottom:6px">¡Gracias por viajar con Sylventuras!</h3>
+   <p style="margin:0">Esperamos que os llevéis a Tudela la duna, las ostras, las piedras de Saint-Émilion, las luces de Burdeos… y muchos canelés.</p>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><b>Sylv<i>e</i>nturas</b><span>Burdeos y alrededores · Día 4 de 4 · ¡Hasta pronto!</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+ const stops = [
+  "17 Allée de Rio, 33800 Bordeaux",
+  "Bassins des Lumières, Impasse Brown de Colstoun, 33300 Bordeaux",
+  "Tudela, Navarra, España"
+ ];
+ const path = stops.map(s => encodeURIComponent(s)).join("/");
+ const url = "https://www.google.com/maps/dir/" + path;
+ const link = document.getElementById("maplink");
+ link.href = url;
+ link.target = "_blank";
+ link.rel = "noopener";
+ const box = document.getElementById("qr");
+ try {
+  new QRCode(box, { text: url, width: 220, height: 220, colorDark: "#0d2540", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+ } catch (e) {
+  box.textContent = "QR no disponible";
+ }
+}
+</script>
+</body>
+</html>

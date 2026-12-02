@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sylventuras Día 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful but professional travel guide for families
+   IDEA a small Bordeaux agency's carnet de route, one chapter per stop
+   PICTURE Place de la Bourse at blue hour with Miroir d eau reflection, Saint-Michel spire, tram, mascot Sylvain in front
+   COLOUR ocean blue #0b5fa5, sand #f6dfb0, scarf red #e63946, ink #0d2540
+   TYPE Fredoka display + Nunito text
+   LAYOUT hero band, sticky chapter nav, programme, route, then one band per place */
+:root{color-scheme:light;--bg:#fff;--ink:#0d2540;--blue:#0b5fa5;--sky:#e3f0fa;--sand:#f6dfb0;--sandl:#fdf4e1;--red:#e63946;--muted:#3d5674;--line:#d7e3ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,4vw,40px);color:var(--blue);margin-bottom:10px}
+h3{font-size:21px}
+p{margin:0 0 10px}
+a{color:var(--blue);font-weight:800}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(32px,5vw,60px)}
+.lead{font-size:18px;color:var(--muted);max-width:62ch;margin-bottom:22px}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;min-height:clamp(420px,52vw,560px)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hin{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end;min-height:inherit;padding-top:30px}
+.htext{align-self:start;padding-top:10px}
+.brand{display:inline-flex;background:#fff;color:var(--blue);font:700 22px Fredoka,sans-serif;padding:6px 16px;border-radius:999px}
+.brand b{color:var(--red)}
+.day{font:600 19px Fredoka,sans-serif;margin:18px 0 8px}
+.hero h1{font-size:clamp(38px,6vw,68px);text-wrap:balance;text-shadow:0 2px 0 #0b5fa555}
+.sub{font-size:19px;font-weight:700;margin-top:10px;max-width:30ch}
+.bubble{display:inline-block;margin-top:22px;background:#fff;color:var(--ink);border-radius:18px;padding:12px 16px;max-width:360px;font-size:15px;line-height:1.4;position:relative}
+.bubble strong{display:block;font-family:Fredoka,sans-serif;color:var(--red);font-size:16px}
+.bubble::after{content:"";position:absolute;right:-14px;top:24px;border:9px solid transparent;border-left:16px solid #fff}
+.mascot{justify-self:center;width:min(100%,360px);aspect-ratio:640/856;border-radius:50% 50% 24px 24px;overflow:hidden;background:#fff;border:6px solid #fff;margin-bottom:-6px}
+.mascot img{width:100%;height:100%;object-fit:cover;display:block}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--ink)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+nav a{flex:none;color:#fff;text-decoration:none;font:600 15px Fredoka,sans-serif;padding:7px 14px;border-radius:999px;background:#ffffff14}
+nav a:hover,nav a:focus-visible{background:var(--red);outline:none}
+/* programme */
+.prog{list-style:none;margin:0;padding:0}
+.prog li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.prog time{font:700 24px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
+.prog p{margin:4px 0 6px;color:var(--muted)}
+.more{font-size:15px;text-decoration:none}
+.more::after{content:" →"}
+.tag{display:inline-block;font-size:13.5px;font-weight:800;background:var(--sand);color:#6b4a10;border-radius:6px;padding:1px 8px;margin-right:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+/* route */
+.routeband{background:var(--blue);color:#fff}
+.routeband h2{color:#fff}
+.routeband .lead{color:#d6e8f7}
+.fig{position:relative;height:300px;background:#ffffff12;border-radius:18px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legs{list-style:none;padding:0;margin:0}
+.legs li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff30}
+.legs span:last-child{white-space:nowrap;font-weight:800}
+.qrrow{display:flex;gap:16px;align-items:center;margin-top:18px;flex-wrap:wrap}
+#qr{background:#fff;padding:7px;border-radius:10px;width:128px;height:128px}
+#qr img,#qr canvas{width:100%!important;height:100%!important}
+.routeband a{color:#fff}
+/* stops */
+.planbox{background:#fff;border-radius:18px;overflow:hidden;border:3px solid var(--sand);margin-bottom:22px}
+.planbox svg{display:block;width:100%;height:auto}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.stop{background:var(--sky);border-radius:18px;padding:18px 20px}
+.stop .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font:700 17px Fredoka,sans-serif;margin-bottom:8px}
+.stop h3{margin-bottom:6px}
+.fact{background:#fff;border-left:5px solid var(--red);border-radius:0 10px 10px 0;padding:8px 12px;margin-top:10px;font-size:15.5px}
+.fact b{font-family:Fredoka,sans-serif;color:var(--red)}
+.tip{display:flex;gap:12px;align-items:center;background:var(--sandl);border-radius:16px;padding:14px 16px;margin-top:20px}
+.tip img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;border:3px solid #fff}
+.tip strong{font-family:Fredoka,sans-serif;color:var(--red)}
+.sandband{background:var(--sandl)}
+.card{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 1px 0 var(--line)}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.vocab{width:100%;border-collapse:collapse;font-size:15.5px}
+.vocab td{padding:7px 6px;border-top:1px solid var(--line)}
+.vocab td:first-child{font-weight:800;color:var(--blue)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:6px 0 22px}
+.num{background:var(--sand);border-radius:16px;padding:14px 16px}
+.num b{display:block;font:700 clamp(28px,4vw,38px) Fredoka,sans-serif;color:#7a4f0c;white-space:nowrap}
+.duneband{background:linear-gradient(#fff,#fdf4e1)}
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+details{background:#fff4d6;border:2px dashed #e8b74a;border-radius:16px;padding:14px 16px}
+summary{cursor:pointer;font-weight:800}
+details p{margin:8px 0 0;color:var(--muted)}
+.checks{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:var(--sky);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.checks input{width:20px;height:20px;margin-top:3px;accent-color:var(--red);flex:none}
+.info{width:100%;border-collapse:collapse}
+.info td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+.info td:first-child{font-weight:800;color:var(--blue);width:30%}
+.pack{display:flex;flex-wrap:wrap;gap:8px}
+.pack span{background:var(--sand);border-radius:999px;padding:5px 13px;font-weight:700;font-size:15px}
+.rain{background:#e9eef4;border-radius:18px;padding:18px 20px;margin-bottom:18px}
+footer{background:var(--ink);color:#fff;padding:20px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer b{font:700 22px Fredoka,sans-serif}
+footer b i{color:var(--red);font-style:normal}
+.note{font-size:13.5px;color:var(--muted)}
+@media(max-width:820px){.hin,.cols{grid-template-columns:minmax(0,1fr)}.mascot{width:220px}.bubble::after{display:none}.prog li{grid-template-columns:70px minmax(0,1fr)}.prog time{font-size:20px}}
+@media print{nav{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.band{break-inside:avoid-page}details{break-inside:avoid}details:not([open]) p{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+.banner{background:#0d2540}
+.banner img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;object-position:center 35%}
+.titleband{background:var(--blue);color:#fff;padding:26px 0}
+.tb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.tb h1{font-size:clamp(34px,5vw,58px);text-wrap:balance}
+.tb .day{color:#fff;margin:14px 0 6px}
+.tb .sub{color:#e3f0fa}
+.tb .bubble{margin:0;max-width:none}
+.tb .bubble::after{display:none}
+@media(max-width:820px){.tb{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="banner"><img src="banniere-dia3.jpg" alt="Sylvain con un canelé delante de la plaza de la Bourse iluminada" width="1600" height="807"></header>
+<section class="titleband"><div class="wrap tb">
+ <div><a href="index.html" class="brand" style="text-decoration:none">Sylv<b>e</b>nturas</a><p class="day">Día 3 · Domingo 6 de diciembre</p><h1>Burdeos, de los peregrinos a las luces de Navidad</h1><p class="sub">Un día a pie y en tranvía: mercado, iglesias, canelés y, de noche, la plaza de la Bourse convertida en espectáculo de luz.</p></div>
+ <div class="bubble"><strong>¡Hoy es mi ciudad!</strong>Nací en Burdeos y os llevo a mis rincones favoritos. Hoy, el coche se queda en el hotel: ¡todo a pie y en tranvía!</div>
+</div></section>
+
+<nav aria-label="Secciones"><div class="wrap">
+ <a href="#programa">Programa · Día 3</a><a href="#ruta">Plano</a><a href="#tranvia">Tranvía</a><a href="#manana">Sainte-Croix y Saint-Michel</a><a href="#capucins">Capucins</a><a href="#centro">Centro histórico</a><a href="#caneles">Canelés</a><a href="#mapping">Video mapping</a><a href="#navidad">Mercado de Navidad</a><a href="#retos">Retos</a><a href="#practico">Práctico</a>
+</div></nav>
+
+<section class="band" id="programa"><div class="wrap cols">
+ <div>
+  <h2>Programa del día</h2>
+  <p class="lead">Domingo, primer domingo del mes: los museos municipales de Burdeos son gratuitos. Todo el día a pie, con el tranvía para volver.</p>
+  <ol class="prog">
+   <li><time>10:00</time><div><h3>Abadía de Sainte-Croix</h3><p>A 10 minutos a pie del hotel: una fachada románica llena de monstruos y pecados esculpidos.</p><a class="more" href="#manana">Más info</a></div></li>
+   <li><time>10:30</time><div><h3>Basílica y aguja de Saint-Michel</h3><p>La aguja recién restaurada, la más alta de Burdeos, y la historia de sus momias. En diciembre se ve desde fuera: la subida solo abre de abril a octubre.</p><a class="more" href="#manana">Más info</a></div></li>
+   <li><time>11:30</time><div><h3>Mercado de los Capucins</h3><p>«El vientre de Burdeos»: ostras en Chez Jean-Mi, tapas, quesos y comida en la barra.</p><span class="tag">Cierra a las 14:30</span><a class="more" href="#capucins">Más info</a></div></li>
+   <li><time>14:00</time><div><h3>Grosse Cloche e iglesia Saint-Éloi</h3><p>La puerta medieval por donde pasaban los peregrinos hacia Santiago. Hoy es primer domingo: ¡la campana suena hacia mediodía!</p><a class="more" href="#centro">Más info</a></div></li>
+   <li><time>14:45</time><div><h3>Museo de Aquitania</h3><p>La historia de Burdeos, de la prehistoria al puerto. Gratis hoy.</p><span class="tag">Gratis el 1.er domingo</span><a class="more" href="#centro">Más info</a></div></li>
+   <li><time>16:00</time><div><h3>Catedral y torre Pey-Berland</h3><p>Subida a la torre (gratis para menores de 18) y pista de hielo en la plaza.</p><span class="tag">Última subida ≈ 17:00</span><a class="more" href="#centro">Más info</a></div></li>
+   <li><time>17:00</time><div><h3>Merienda de canelés en La Toque Cuivrée</h3><p>Calle Sainte-Catherine, la gran calle peatonal de Burdeos.</p><a class="more" href="#caneles">Más info</a></div></li>
+   <li><time>18:00</time><div><h3>Video mapping en la plaza de la Bourse</h3><p>El gran espectáculo de luz de Navidad sobre las fachadas, reflejado en el Espejo de Agua.</p><span class="tag">Imprescindible</span><a class="more" href="#mapping">Más info</a></div></li>
+   <li><time>19:15</time><div><h3>Mercado de Navidad y cena</h3><p>Paseo por los muelles hasta la plaza des Quinconces. Cena en las casetas.</p><span class="tag">Abierto hasta las 21:30</span><a class="more" href="#navidad">Más info</a></div></li>
+   <li><time>21:15</time><div><h3>Tranvía C hasta el hotel</h3><p>Directo desde Quinconces hasta la parada Belcier, a 8 minutos del hotel.</p><a class="more" href="#practico">Más info</a></div></li>
+  </ol>
+ </div>
+ <div>
+  <div class="card" style="background:var(--sandl)">
+   <h3 style="color:var(--blue);margin-bottom:8px">Burdeos en tres frases</h3>
+   <p><b>Ciudad de peregrinos:</b> en la Edad Media, los caminantes hacia Santiago entraban por la Grosse Cloche, antes de cruzar los Pirineos y atravesar Navarra.</p>
+   <p><b>Ciudad del vino y del puerto:</b> sus muelles en forma de media luna le valieron el nombre de «Puerto de la Luna».</p>
+   <p style="margin:0"><b>Ciudad de piedra dorada:</b> su centro del siglo XVIII es Patrimonio Mundial de la UNESCO.</p>
+   <div class="tip"><img src="mascota.jpg" alt=""><p style="margin:0"><strong>Consejo de Sylvain:</strong> hoy se camina mucho. Zapatillas cómodas y una mochila ligera: ¡las manos libres para los canelés!</p></div>
+  </div>
+  <div class="card" style="margin-top:18px;border:2px dashed var(--blue)">
+   <h3 style="color:var(--blue);margin-bottom:6px">Opción: el Museo de Historia Natural</h3>
+   <p style="margin:0">En lugar del Museo de Aquitania, el Muséum de Burdeos presenta la exposición «Félins», sobre los grandes felinos y el tigre. También gratis el primer domingo del mes.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band routeband" id="ruta"><div class="wrap cols">
+ <div>
+  <h2>El recorrido del día</h2>
+  <p class="lead">Unos 6 km a pie, de sur a norte, siguiendo el río Garona. Vuelta en tranvía.</p>
+  <ul class="legs">
+   <li><span>Hotel → Sainte-Croix → Saint-Michel</span><span>≈ 20 min</span></li>
+   <li><span>Saint-Michel → Capucins</span><span>≈ 10 min</span></li>
+   <li><span>Capucins → Grosse Cloche → Museo</span><span>≈ 15 min</span></li>
+   <li><span>Museo → Pey-Berland → Sainte-Catherine</span><span>≈ 15 min</span></li>
+   <li><span>Sainte-Catherine → Bourse → Quinconces</span><span>≈ 25 min</span></li>
+   <li><span>Quinconces → hotel (tranvía C)</span><span>≈ 15 min</span></li>
+  </ul>
+  <div class="qrrow">
+   <div id="qr" aria-label="Código QR del recorrido"></div>
+   <p style="margin:0;max-width:18em">Escanea el código o pulsa el enlace para abrir el recorrido a pie en Google Maps.<br><a id="maplink" href="#">Abrir el recorrido</a></p>
+  </div>
+ </div>
+ <div class="planbox" style="border-color:#ffffff40">
+  <svg viewBox="0 0 800 520" role="img" aria-label="Plano dibujado del recorrido por Burdeos, no a escala">
+   <defs><g id="bh"><rect x="-12" y="-10" width="24" height="18" fill="#f3e3c3" stroke="#8a6d45" stroke-width="1.5"/><path d="M-14 -10 L0 -20 L14 -10Z" fill="#7a8fa8"/></g></defs>
+   <rect width="800" height="520" fill="#f6f0e2"/>
+   <path d="M760 0 C700 80 690 160 720 240 C750 320 760 420 730 520 H800 V0Z" fill="#7fc0ea"/>
+   <text x="738" y="300" font-family="Fredoka" font-size="18" fill="#0b5fa5" transform="rotate(80 738 300)">Garona</text>
+   <use href="#bh" x="300" y="120"/><use href="#bh" x="380" y="160"/><use href="#bh" x="600" y="230"/><use href="#bh" x="330" y="420"/><use href="#bh" x="420" y="460"/><use href="#bh" x="600" y="440"/>
+   <path d="M690 485 C700 440 660 420 640 395 C610 360 560 360 520 385 C500 340 540 320 560 300 C520 295 490 300 470 290 C430 260 420 240 420 230 C460 210 490 200 520 195 C580 190 640 180 690 170 C700 120 690 90 680 60" stroke="#e63946" stroke-width="4" stroke-dasharray="10 8" fill="none" stroke-linecap="round"/>
+   <g font-family="Fredoka" font-size="14" fill="#fff">
+    <g transform="translate(690 485)"><circle r="13" fill="#0d2540"/><text x="-5" y="5">H</text></g>
+    <g transform="translate(675 420)"><circle r="13" fill="#0b5fa5"/><text x="-4" y="5">1</text></g>
+    <g transform="translate(640 395)"><circle r="13" fill="#0b5fa5"/><text x="-4" y="5">2</text></g>
+    <g transform="translate(520 385)"><circle r="13" fill="#0b5fa5"/><text x="-4" y="5">3</text></g>
+    <g transform="translate(560 300)"><circle r="13" fill="#0b5fa5"/><text x="-4" y="5">4</text></g>
+    <g transform="translate(470 290)"><circle r="13" fill="#0b5fa5"/><text x="-4" y="5">5</text></g>
+    <g transform="translate(420 230)"><circle r="13" fill="#0b5fa5"/><text x="-4" y="5">6</text></g>
+    <g transform="translate(520 195)"><circle r="13" fill="#0b5fa5"/><text x="-4" y="5">7</text></g>
+    <g transform="translate(690 170)"><circle r="13" fill="#e63946"/><text x="-4" y="5">8</text></g>
+    <g transform="translate(680 60)"><circle r="13" fill="#e63946"/><text x="-4" y="5">9</text></g>
+   </g>
+   <g font-family="Nunito" font-weight="800" font-size="13" fill="#0d2540">
+    <text x="560" y="500">Hotel</text>
+    <text x="575" y="440">Sainte-Croix</text>
+    <text x="560" y="372">Saint-Michel</text>
+    <text x="440" y="412">Capucins</text>
+    <text x="578" y="304">Grosse Cloche</text>
+    <text x="350" y="314">M. de Aquitania</text>
+    <text x="300" y="232">Pey-Berland</text>
+    <text x="450" y="176">Canelés</text>
+    <text x="560" y="152">Bourse · mapping</text>
+    <text x="545" y="52">Quinconces · Navidad</text>
+   </g>
+   <text x="16" y="508" font-family="Nunito" font-size="12" fill="#3d5674">Plano dibujado, no a escala</text>
+  </svg>
+ </div>
+</div></section>
+
+<section class="band" id="tranvia"><div class="wrap cols">
+ <div>
+  <h2>Moverse en tranvía</h2>
+  <p class="lead">Hoy el coche se queda en el aparcamiento del hotel. Burdeos tiene una gran red de tranvía (TBM) y la línea C pasa a 8 minutos del hotel.</p>
+  <ol class="prog">
+   <li><time>1</time><div><h3>Comprar el billete</h3><p>En las máquinas de todas las paradas de tranvía (tarjeta bancaria), en la aplicación TBM o en las taquillas TBM (Gare Saint-Jean, Quinconces…). Un billete por persona, también para los chicos.</p></div></li>
+   <li><time>2</time><div><h3>Elegir el billete</h3><p>Billete sencillo: 1,90 €. Si vais a coger varios tranvías en el día, mirad en la máquina los pases de 24 h o más: suelen salir más baratos.</p></div></li>
+   <li><time>3</time><div><h3>Validar al subir</h3><p>Cada vez que subáis, pasad el billete por la máquina validadora dentro del tranvía, incluso con un pase. ¡Hay revisores!</p></div></li>
+   <li><time>4</time><div><h3>Hoy, solo la línea C</h3><p>Ida: a pie desde el hotel (el recorrido empieza cerca). Vuelta: parada <b>Quinconces</b>, línea C dirección sur, bajad en <b>Belcier</b>. Sin transbordo.</p></div></li>
+  </ol>
+ </div>
+ <div class="card" style="background:var(--sky)">
+  <h3 style="color:var(--blue);margin-bottom:6px">Paradas útiles de la línea C</h3>
+  <ul>
+   <li><b>Belcier</b>: la del hotel (8 min a pie).</li>
+   <li><b>Gare Saint-Jean</b>: la estación de tren y una taquilla TBM.</li>
+   <li><b>Sainte-Croix</b> y <b>Porte de Bourgogne</b>: barrio Saint-Michel.</li>
+   <li><b>Place de la Bourse</b>: el video mapping.</li>
+   <li><b>Quinconces</b>: el mercado de Navidad.</li>
+  </ul>
+  <div class="tip"><img src="mascota.jpg" alt=""><p style="margin:0"><strong>Consejo de Sylvain:</strong> comprad los billetes de vuelta por la mañana, así no hacéis cola en la máquina de Quinconces a las 21:00 con los chicos cansados.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="manana"><div class="wrap">
+ <h2>Sainte-Croix y Saint-Michel</h2>
+ <p class="lead">El barrio de Saint-Michel es el más popular y mestizo de Burdeos: barrio de marineros, de artesanos y de inmigrantes, españoles y portugueses incluidos, con dos de las iglesias más bellas de la ciudad.</p>
+ <div class="cols">
+  <article class="stop"><span class="n">1</span><h3>La abadía de Sainte-Croix</h3>
+   <p><b>Una de las fundaciones más antiguas de Burdeos.</b> La abadía benedictina de la Santa Cruz se fundó probablemente en el siglo VII, fuera de las murallas de la época, cerca del río. Los monjes vivieron aquí más de mil años, hasta la Revolución francesa. Hoy, los antiguos edificios del monasterio albergan la Escuela de Bellas Artes de Burdeos.</p>
+   <p><b>Una fachada para leer como un cómic de piedra.</b> La iglesia actual se construyó en los siglos XII y XIII, en el estilo románico de la región de Saintonge. Alrededor de la gran puerta, cinco arcos esculpidos cuentan historias. A los lados, en los arcos ciegos, los escultores representaron los vicios: la avaricia, con su bolsa de dinero, y la lujuria, atacada por serpientes. Era una forma de enseñar la moral a una población que no sabía leer.</p>
+   <p><b>Una torre añadida en el siglo XIX.</b> Si os fijáis, los dos campanarios no son iguales: el de la izquierda lo añadió el arquitecto Paul Abadie en el siglo XIX para dar simetría a la fachada. El mismo Abadie que restauró la aguja de Saint-Michel… y que diseñó el Sacré-Cœur de París.</p>
+   <div class="fact"><b>El tesoro escondido:</b> el órgano que construyó aquí el monje Dom Bedos entre 1744 y 1748, una obra maestra. En 1812 lo cambiaron por el de la catedral, por su fama, y tras su restauración en los años 1990 volvió a sonar en Sainte-Croix. Si la iglesia está abierta, ¡echad un vistazo a su caja de madera monumental!</div>
+  </article>
+  <article class="stop"><span class="n">2</span><h3>La basílica Saint-Michel y su aguja</h3>
+   <p><b>La iglesia de los mercaderes.</b> La basílica gótica se construyó entre los siglos XIV y XVI gracias a la riqueza de los comerciantes y artesanos del barrio, que querían una iglesia a la altura de su prosperidad.</p>
+   <p><b>Un campanario aparte.</b> Su campanario, «la Flèche», está separado unos veinte metros de la iglesia. Con 114 m, es el cuarto campanario más alto de Francia y el edificio más alto de Burdeos. Un huracán derribó gran parte de la aguja en 1768, y en el siglo XIX la reconstruyó Paul Abadie.</p>
+   <p><b>Una restauración récord.</b> Amenazaba con hundirse en 2022: tras casi cinco años de obras y 11,6 millones de euros, volvió a abrir el 13 de junio de 2026. Como la basílica, forma parte del Patrimonio Mundial de la UNESCO por los Caminos de Santiago.</p>
+   <div class="fact"><b>El secreto que da escalofríos:</b> en 1791, al vaciar el antiguo cementerio, aparecieron cuerpos momificados de forma natural. Se expusieron en la cripta de la aguja y atrajeron a visitantes durante casi dos siglos, hasta 1979. Hoy ya no están.</div>
+   <p class="note" style="margin-top:10px">En diciembre, la subida a la aguja está cerrada: abre de abril a octubre. La basílica se visita libremente.</p>
+  </article>
+ </div>
+</div></section>
+
+<section class="band sandband" id="capucins"><div class="wrap cols">
+ <div>
+  <h2>El mercado de los Capucins</h2>
+  <p class="lead">«El vientre de Burdeos»: el mercado más grande de la ciudad, con unos 80 puestos.</p>
+  <p><b>Casi tres siglos de historia.</b> El mercado existe desde 1749. Durante más de un siglo fue un mercado al aire libre, el «pulmón alimentario» de la ciudad, donde llegaban los productos del campo y del río. En 1878 se cubrió con una gran estructura, que en el siglo XX se reconstruyó en hormigón. Su nombre recuerda a un antiguo convento de frailes capuchinos del barrio.</p>
+  <p><b>Un lugar de encuentro.</b> Más que un mercado, era el corazón de un barrio-pueblo, donde los comerciantes se conocían por su nombre. Después de unos años difíciles, vuelve a estar de moda desde 2008: hoy los bordeleses vienen el fin de semana a hacer la compra… y sobre todo a tomar el aperitivo en las barras.</p>
+  <p><b>Qué encontraréis:</b> ostras y marisco, quesos, embutidos del suroeste, frutas y verduras, comida portuguesa, española o del Magreb, tapas y bocadillos. Se come de pie o en taburetes, entre los puestos, con mucho ambiente.</p>
+  <div class="fact"><b>Para los que no probaron las ostras en Arcachon:</b> <b>Chez Jean-Mi</b>, fundado por Jean-Michel Fournier, es la barra de ostras más famosa del mercado. Una docena de ostras n.º 3 con una copa de vino blanco cuesta unos 14 €. Hay que llegar antes de las 11:30 para conseguir sitio.</div>
+ </div>
+ <div class="card">
+  <h3 style="color:var(--blue);margin-bottom:6px">Cómo organizarse</h3>
+  <ul>
+   <li>Llegad pronto: el mercado se llena entre las 10:00 y las 13:00.</li>
+   <li>Repartíos: unos guardan sitio en Chez Jean-Mi, otros compran en los puestos.</li>
+   <li>Llevad efectivo: muchos puestos pequeños no aceptan tarjeta.</li>
+   <li>Ojo, el mercado cierra a las 14:30.</li>
+  </ul>
+  <div class="tip"><img src="mascota.jpg" alt=""><p style="margin:0"><strong>Consejo de Sylvain:</strong> es pronto para comer a la española, lo sé. ¡Pensadlo como un gran aperitivo largo!</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="centro"><div class="wrap">
+ <h2>El centro histórico</h2>
+ <p class="lead">De la puerta medieval a la catedral, el corazón de la vieja ciudad.</p>
+ <div class="stops">
+  <article class="stop"><span class="n">4</span><h3>La Grosse Cloche</h3>
+   <p><b>Una puerta de la muralla.</b> La «Gran Campana» es uno de los últimos restos de las murallas del siglo XIII que protegían la ciudad. La puerta actual se levantó en el siglo XV sobre los cimientos de la antigua puerta Saint-Éloi. Era también el campanario del antiguo ayuntamiento, que estaba justo al lado, y hoy figura en el escudo de Burdeos.</p>
+   <p><b>Una prisión.</b> En sus torres se encerraba a los jóvenes por pequeños delitos. Los bordeleses decían con ironía que iban a «alojarse en el León de Oro», por la veleta en forma de león que corona la torre.</p>
+   <p><b>Una campana que habla.</b> La campana actual, «Armande Louise», se fundió en 1775 y pesa unas 7,8 toneladas. En ella está grabado, en latín: «Llamo a las armas, anuncio los días, doy las horas, ahuyento la tormenta, toco las fiestas, grito al incendio».</p>
+   <div class="fact"><b>¿Cuándo suena?</b> Solo en ocasiones especiales: el 1 de enero, el 8 de mayo, el 14 de julio, el 28 de agosto (liberación de Burdeos en 1944) y el 11 de noviembre, a las 11:00. Y también el primer domingo de cada mes, hacia mediodía. ¡Hoy es primer domingo: atentos desde los Capucins, a 10 minutos!</div></article>
+  <article class="stop"><span class="n">5</span><h3>La iglesia Saint-Éloi</h3>
+   <p><b>La iglesia del ayuntamiento.</b> Pegada a la Grosse Cloche, nació como una simple capilla románica en el siglo XII. En el siglo XIII se amplió en estilo gótico y se apoyó en la nueva muralla; su campanario y su ábside se construyeron entre los siglos XIV y XVI. Fue la capilla de la «Jurade», el gobierno municipal medieval de Burdeos, hasta mediados del siglo XIX.</p>
+   <p><b>Un conjunto único.</b> Con la Grosse Cloche, es uno de los dos únicos monumentos que quedan del antiguo complejo formado por el ayuntamiento, la puerta y las murallas.</p>
+   <div class="fact"><b>El vínculo con Santiago:</b> en un documento de 1208, la puerta vecina ya se llama «puerta Saint-Jacques», por el hospital de peregrinos que había al lado. De ahí viene la calle Saint-James («James» es Santiago en gascón), por donde entraban los caminantes hacia Compostela.</div></article>
+  <article class="stop"><span class="n">6</span><h3>Museo de Aquitania</h3>
+   <p>Toda la historia de Burdeos: prehistoria, romanos, Edad Media, el gran puerto del siglo XVIII y la trata de esclavos. Gratis el primer domingo del mes.</p>
+   <div class="fact"><b>Exposición temporal:</b> «Un globe, des mondes», hasta el 13 de diciembre. Gratis para menores de 18 años.</div></article>
+  <article class="stop"><span class="n">7</span><h3>La catedral Saint-André y la torre Pey-Berland</h3>
+   <p><b>Una catedral consagrada por un papa.</b> El papa Urbano II, que recorría Francia para predicar la primera cruzada, consagró la iglesia en 1096, aunque aún no estaba terminada. De aquella iglesia románica solo queda un muro de la nave; el resto es gótico, de los siglos XIII al XV.</p>
+   <p><b>La boda de Leonor de Aquitania.</b> En 1137, el padre de Leonor, el duque Guillermo X, murió durante su peregrinación a Santiago de Compostela. Leonor, con unos 13 o 15 años, heredó el inmenso ducado de Aquitania y, ese mismo año, se casó aquí con el futuro Luis VII de Francia. Pocos meses después era reina de Francia. Tras su divorcio, se casó con Enrique Plantagenet y se convirtió en reina de Inglaterra: por eso Burdeos fue inglesa durante tres siglos.</p>
+   <p><b>Bodas con España.</b> En 1615 se celebró aquí la boda de Luis XIII con Ana de Austria, infanta de España, y la de su hermana Isabel de Francia con el futuro Felipe IV de España. Mirad también el Portal Real, al norte, con su Juicio Final esculpido.</p>
+   <div class="fact"><b>La torre Pey-Berland:</b> su campanario se construyó aparte, en el siglo XV, por el arzobispo Pey Berland, para que la vibración de las campanas no dañara la catedral. Unos 230 escalones hasta lo alto, coronado por una Virgen dorada. Gratis para menores de 18. La catedral forma parte del Patrimonio Mundial de la UNESCO por los Caminos de Santiago desde 1998.</div></article>
+ </div>
+</div></section>
+
+<section class="band sandband" id="caneles"><div class="wrap cols">
+ <div>
+  <h2>El canelé, el pastel de Burdeos</h2>
+  <p class="lead">Pequeño, acanalado, con una costra caramelizada casi negra y un corazón tierno con aroma de vainilla y ron.</p>
+  <p><b>Una historia ligada al vino.</b> Para clarificar el vino, las bodegas usaban claras de huevo: es el «collage». Sobraban muchas yemas… y con ellas, leche, harina, azúcar, vainilla y ron, nació el canelé. Su origen se atribuye a las monjas del convento de las Anunciadas de Burdeos, aunque nadie lo sabe con certeza.</p>
+  <p><b>El molde lo es todo.</b> Se hornea en pequeños moldes de cobre acanalados, untados con cera de abeja: así se consigue la costra crujiente.</p>
+  <p><b>Las señas de un buen canelé:</b> el molde clásico tiene 12 acanaladuras y unos 5 cm de alto; la costra debe ser muy tostada, casi negra, y el interior tierno, como unas natillas. Sin conservantes: se come el mismo día o en los días siguientes.</p>
+  <div class="card" style="background:#fff;margin:12px 0">
+   <h3 style="color:var(--blue);margin-bottom:6px">Hacerlos en casa</h3>
+   <ul>
+    <li><a href="https://www.france.fr/es/articulo/receta-canneles-burdeos/" target="_blank" rel="noopener">Receta de los cannelés de Mé Lou</a> (France.fr, en español, pensada para hacer con niños)</li>
+    <li><a href="https://www.directoalpaladar.com/recetas-con-thermomix/canneles-bordelais-receta-con-thermomix" target="_blank" rel="noopener">Cannelés bordelais con Thermomix</a> (Directo al Paladar)</li>
+   </ul>
+   <p class="note" style="margin:6px 0 0">Truco: la masa reposa al menos 24 h en la nevera. ¡Buen recuerdo para preparar al volver a Tudela!</p>
+  </div>
+  <div class="fact"><b>¿Sabías que…?</b> Antes se escribía «cannelé», con dos «n». En 1985 los pasteleros crearon la Cofradía del Canelé de Burdeos y quitaron una «n» para afirmar su identidad.</div>
+ </div>
+ <div class="card" style="border:3px solid #b5651d">
+  <h3 style="color:#8a4a12;margin-bottom:6px">Nuestra recomendación: La Toque Cuivrée</h3>
+  <p>La gran casa del canelé bordelés desde hace más de 30 años. Su nombre, «el gorro de cobre», recuerda al molde.</p>
+  <ul>
+   <li>Tres tamaños: la <b>Bouchée</b> (bocado), el <b>Lunch</b> y el <b>Gros</b>.</li>
+   <li>Se conservan hasta tres días en un lugar fresco: ¡perfecto para llevar a Tudela!</li>
+   <li>Tienda Saint-Projet: 82-84 rue Sainte-Catherine, abierta el domingo de 8:00 a 20:00.</li>
+  </ul>
+  <div class="tip"><img src="mascota.jpg" alt=""><p style="margin:0"><strong>Consejo de Sylvain:</strong> probad uno de cada tamaño y votad. Y comprad una caja para la familia… si llega entera a Tudela.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="mapping" style="background:#0d2147;color:#fff"><div class="wrap cols">
+ <div>
+  <h2 style="color:#ffd166">El video mapping de la plaza de la Bourse</h2>
+  <p class="lead" style="color:#cfe0f5">El gran momento del día. Del 4 de diciembre al 3 de enero, las fachadas de la plaza de la Bourse se iluminan con «Bordeaux et la Nuit des Lumières», una proyección monumental.</p>
+  <p>Imaginad las fachadas del siglo XVIII cobrando vida: colores, formas e historias proyectadas sobre la piedra, al ritmo de la música. Y delante, el Espejo de Agua: una fina lámina de agua sobre el granito que refleja toda la plaza. Con el mapping, ¡el espectáculo se duplica!</p>
+  <div class="fact" style="color:var(--ink)"><b>¿Sabías que…?</b> La plaza de la Bourse se construyó en el siglo XVIII, abierta hacia el río, para mostrar a los barcos la riqueza de la ciudad. Es la postal más famosa de Burdeos.</div>
+ </div>
+ <div class="card" style="background:#13306a;color:#fff;box-shadow:none">
+  <h3 style="color:#ffd166;margin-bottom:6px">Para disfrutarlo al máximo</h3>
+  <ul>
+   <li>Llegad al caer la noche, hacia las 18:00, y quedaos al menos un pase completo.</li>
+   <li>El mejor sitio: al otro lado del Espejo de Agua, junto al río, para ver la plaza y su reflejo.</li>
+   <li>Foto de grupo de espaldas a la plaza, con las fachadas iluminadas detrás.</li>
+   <li>Horarios exactos de los pases: por confirmar el mismo día.</li>
+  </ul>
+  <div class="tip" style="background:#0d2147"><img src="mascota.jpg" alt=""><p style="margin:0;color:#fff"><strong style="color:#ffd166">Consejo de Sylvain:</strong> grabad un vídeo corto, no el espectáculo entero. ¡Mejor mirarlo con los ojos!</p></div>
+ </div>
+</div></section>
+
+<section class="band sandband" id="navidad"><div class="wrap cols">
+ <div>
+  <h2>El mercado de Navidad y la cena</h2>
+  <p class="lead">Desde la Bourse, unos 10 minutos a pie por los muelles hasta la plaza des Quinconces, una de las mayores plazas de Europa.</p>
+  <p>Allí se instalan las casetas de madera del mercado de Navidad: artesanía, dulces y, sobre todo, mucho para comer. Cada uno elige su cena: crepes, salchichas, quesos fundidos, castañas, vino caliente para los mayores y chocolate para los jóvenes. Al lado de la plaza, en los allées de Tourny, un carrusel iluminado.</p>
+  <div class="fact"><b>¿Sabías que…?</b> En la plaza se alza el Monumento a los Girondinos, con su gran columna y sus fuentes de bronce, en homenaje a los diputados de Burdeos durante la Revolución francesa.</div>
+ </div>
+ <div class="card">
+  <h3 style="color:var(--blue);margin-bottom:6px">Práctico</h3>
+  <ul>
+   <li>Abierto todos los días de 11:00 a 21:30: cenad hacia las 19:30-20:30.</li>
+   <li>Quedad en un punto fijo (el monumento) si el grupo se separa.</li>
+   <li>Vuelta: tranvía C en la parada Quinconces, directo hasta Belcier.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band" id="retos"><div class="wrap">
+ <h2>Retos de los exploradores</h2>
+ <p class="lead">Marcad cada reto conseguido. Para el quiz, responded antes de abrir la solución.</p>
+ <ul class="checks">
+  <li><label><input type="checkbox" id="d3r1">Encontrar un vicio esculpido en la fachada de Sainte-Croix</label></li>
+  <li><label><input type="checkbox" id="d3r2">Subir los unos 230 escalones de la torre Pey-Berland</label></li>
+  <li><label><input type="checkbox" id="d3r3">Probar una ostra o una tapa en los Capucins</label></li>
+  <li><label><input type="checkbox" id="d3r4">Pasar bajo la Grosse Cloche como un peregrino</label></li>
+  <li><label><input type="checkbox" id="d3r5">Probar los tres tamaños de canelé</label></li>
+  <li><label><input type="checkbox" id="d3r6">Hacer la foto del mapping reflejado en el Espejo de Agua</label></li>
+ </ul>
+ <div class="quiz">
+  <details><summary>¿Por qué el canelé se hace con yemas de huevo?</summary><p>Porque las claras se usaban para clarificar el vino y sobraban las yemas.</p></details>
+  <details><summary>¿Qué significa «Saint-James» en gascón?</summary><p>Saint-Jacques, es decir, Santiago: la calle de los peregrinos.</p></details>
+  <details><summary>¿Cómo se llama la campana de la Grosse Cloche?</summary><p>Armande Louise, fundida en 1775, más de 7 toneladas.</p></details>
+  <details><summary>¿Por qué la torre Pey-Berland está separada de la catedral?</summary><p>Para que las vibraciones de las campanas no dañaran el edificio.</p></details>
+  <details><summary>¿Desde cuándo existe el mercado de los Capucins?</summary><p>Desde 1749.</p></details>
+ </div>
+</div></section>
+
+<section class="band sandband" id="practico"><div class="wrap cols">
+ <div>
+  <h2>Información práctica</h2>
+  <table class="info">
+   <tr><td>Sainte-Croix</td><td>Place Pierre Renaudel, Burdeos</td></tr>
+   <tr><td>Capucins</td><td>Place des Capucins · sábado y domingo 5:30-14:30 · lleve efectivo</td></tr>
+   <tr><td>Museo de Aquitania</td><td>20 cours Pasteur · gratis el primer domingo del mes · cerrado el lunes</td></tr>
+   <tr><td>Torre Pey-Berland</td><td>Place Pey-Berland · 10:00-12:30 y 14:00-17:30 · gratis menores de 18</td></tr>
+   <tr><td>La Toque Cuivrée</td><td>82-84 rue Sainte-Catherine · +33 5 57 59 54 04 · domingo 8:00-20:00</td></tr>
+   <tr><td>Mercado de Navidad</td><td>Place des Quinconces · 11:00-21:30 · tranvía B, C o D, parada Quinconces</td></tr>
+   <tr><td>Hotel</td><td>Hilton Garden Inn, 17 allée de Rio · tranvía C, parada Belcier (8 min a pie)</td></tr>
+  </table>
+ </div>
+ <div>
+  <div class="rain">
+   <h3 style="margin-bottom:6px">Si llueve</h3>
+   <p style="margin:0">Más tiempo en el Museo de Aquitania (o en el Muséum), en el mercado de los Capucins, que es cubierto, y en la catedral. El mapping se ve igual con lluvia: ¡paraguas y a disfrutar!</p>
+  </div>
+  <h3 style="margin-bottom:10px">En la mochila</h3>
+  <div class="pack"><span>Zapatillas cómodas</span><span>Paraguas plegable</span><span>Gorro y guantes</span><span>Efectivo</span><span>Billetes de tranvía</span><span>Móvil cargado</span></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><b>Sylv<i>e</i>nturas</b><span>Burdeos y alrededores · Día 3 de 4 · Mañana: los Bassins des Lumières</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+ const stops = [
+  "17 Allée de Rio, 33800 Bordeaux",
+  "Place Pierre Renaudel, 33800 Bordeaux",
+  "Basilique Saint-Michel, Bordeaux",
+  "Place des Capucins, 33800 Bordeaux",
+  "Grosse Cloche, 45 Rue Saint-James, 33000 Bordeaux",
+  "20 Cours Pasteur, 33000 Bordeaux",
+  "Place Pey-Berland, 33000 Bordeaux",
+  "82 Rue Sainte-Catherine, 33000 Bordeaux",
+  "Place de la Bourse, 33000 Bordeaux",
+  "Place des Quinconces, 33000 Bordeaux"
+ ];
+ const path = stops.map(s => encodeURIComponent(s)).join("/");
+ const url = "https://www.google.com/maps/dir/" + path;
+ const link = document.getElementById("maplink");
+ link.href = url;
+ link.target = "_blank";
+ link.rel = "noopener";
+ const box = document.getElementById("qr");
+ try {
+  new QRCode(box, { text: url, width: 220, height: 220, colorDark: "#0d2540", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.L });
+ } catch (e) {
+  box.textContent = "QR no disponible";
+ }
+ for (const cb of document.querySelectorAll(".checks input")) {
+  try {
+   if (localStorage.getItem("syl-" + cb.id) === "1") cb.checked = true;
+  } catch (e) {}
+  cb.addEventListener("change", () => {
+   try { localStorage.setItem("syl-" + cb.id, cb.checked ? "1" : "0"); } catch (e) {}
+  });
+ }
+}
+</script>
+</body>
+</html>
